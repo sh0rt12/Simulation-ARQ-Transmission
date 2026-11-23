@@ -34,7 +34,7 @@ def run_monte_carlo_tests():
     
     with open(csv_filename, mode='w', newline='', encoding='utf-8') as file:
         writer = csv.writer(file, delimiter=';')
-        writer.writerow(["P (Prawdopodobienstwo bledu)", "Typ CRC", "Wyslano ramek", "Laczne retransmisje", "Zepsute ramki (%)", "Status"])
+        writer.writerow(["P (Prawdopodobienstwo bledu)", "Typ CRC", "Wyslano ramek", "Laczne retransmisje", "Wykryte bledy (%)"])
         
         print(f"{'P (Szum)':<10} | {'CRC':<8} | {'Zepsute ramki':<15} | {'Łączne retransmisje'}")
         print("-" * 75)
@@ -61,8 +61,8 @@ def run_monte_carlo_tests():
                         response_bytes = receiver.receive_frame(noisy_stream)
                         noisy_response = channel.apply_noise(response_bytes)
                         
-                        if crc.verify(noisy_response) and len(noisy_response) >= 6:
-                            if noisy_response[2] == FrameType.ACK:
+                        if crc.verify(noisy_response) and len(noisy_response) >= 7:
+                            if noisy_response[3] == FrameType.ACK:
                                 success = True
                             else:
                                 total_retransmissions += 1
@@ -76,7 +76,7 @@ def run_monte_carlo_tests():
                 error_pl = str(round(error_rate, 2)).replace('.', ',')
                 
                 print(f"{p:<10} | {crc_type:<8} | {error_rate:>5.1f} %        | {total_retransmissions}")
-                writer.writerow([p_pl, crc_type, num_trials, total_retransmissions, error_pl, "Sukces"])
+                writer.writerow([p_pl, crc_type, num_trials, total_retransmissions, error_pl])
             
             print("-" * 75)
             writer.writerow([])

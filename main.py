@@ -36,7 +36,7 @@ print(
 #     frame.display_info(crc)
 
 # Inicjalizacja kanału i odbiornika
-channel = Channel(model="BSC", p=0.0005)
+channel = Channel(model="BSC", p=0.0001)
 receiver = Receiver(crc)
 
 
