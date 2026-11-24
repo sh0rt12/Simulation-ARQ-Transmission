@@ -1,6 +1,6 @@
 import os
 import struct
-from src.channel import Channel
+from src.channel import Channel, ChannelModel
 from src.coding import CRCCalculator
 from src.frame import DataFragmenter, Frame, FrameType
 from src.receiver import Receiver
@@ -35,8 +35,17 @@ print(
 # for frame in frames:
 #     frame.display_info(crc)
 
-# Inicjalizacja kanału i odbiornika
-channel = Channel(model="BSC", p=0.0001)
+# Inicjalizacja kanału i odbiornika - zakomentować nieużywane
+#channel = Channel(model="BSC", p=0.0001)
+
+channel = Channel(
+    model=ChannelModel.GILBERT_ELLIOTT,
+    p_good=0.00001,  # Prawie brak błędów w stanie dobrym
+    p_bad=0.25,  # 25% bitów uszkodzonych podczas "burzy" zakłóceń
+    p_gb=0.001,  # Rzadkie wejście w awarię (raz na ~1000 bitów)
+    p_bg=0.02,  # Awaria trwa średnio 50 bitów (1 / 0.02)
+)
+
 receiver = Receiver(crc)
 
 
