@@ -1,10 +1,8 @@
 import random
 
-
 class ChannelModel:
   BSC = "BSC"
   GILBERT_ELLIOTT = "GILBERT_ELLIOTT"
-
 
 class Channel:
 

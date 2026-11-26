@@ -2,7 +2,6 @@ import struct # moduł do pakowania danych binarnych
 from typing import List # moduł do typowania odpowiedzi
 from src.coding import CRCCalculator
 
-
 # Klasa określa identyfikatory rodzajów ramek w protokole
 class FrameType:
     DATA = 1 # Paczka z danymi

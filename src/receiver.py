@@ -2,7 +2,6 @@ import struct
 from src.coding import CRCCalculator
 from src.frame import Frame, FrameType
 
-
 class Receiver:
 
   def __init__(self, crc_calculator: CRCCalculator):

@@ -5,7 +5,7 @@ from src.coding import CRCCalculator
 from src.frame import DataFragmenter, Frame, FrameType
 from src.receiver import Receiver
 
-filename = "test_10KB.txt"
+filename = "test_2.txt"
 
 # 1. Automatyczne wygenerowanie pliku 10 KB
 if not os.path.exists(filename):
