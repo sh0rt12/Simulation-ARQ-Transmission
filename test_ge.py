@@ -1,3 +1,5 @@
+#test_ge.py
+
 import csv
 from src.coding import CRCCalculator
 from src.frame import FrameType, Frame
@@ -30,20 +32,20 @@ def run_monte_carlo_tests():
     test_frame = Frame(FrameType.DATA, 1, dummy_payload)
     num_trials = 1000
 
-    csv_filename = "wyniki_bez_limitu_GE.csv"
+    csv_filename = "wyniki_testy-p.csv"
     
     with open(csv_filename, mode='w', newline='', encoding='utf-8') as file:
         writer = csv.writer(file, delimiter=';')
         writer.writerow(["P (Prawdopodobienstwo bledu)", "Typ CRC", "Wyslano ramek", "Laczne retransmisje", "Wykryte bledy (%)"])
         
-        print(f"{'P (Szum)':<10} | {'CRC':<8} | {'Zepsute ramki':<15} | {'Łączne retransmisje'}")
+        print(f"{'P (Szum)':<10} | {'CRC':<8} | {'Wykryte bledy':<15} | {'Łączne retransmisje'}")
         print("-" * 75)
 
         for p in p_values:
             for crc_type in crc_types:
                 try:
                     crc = CRCCalculator(crc_type)
-                except KeyError:
+                except ValueError:
                     continue
                     
                 channel = Channel(model="BSC", p=p)

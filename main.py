@@ -1,3 +1,5 @@
+#main.py
+
 import os
 import struct
 from src.channel import Channel, ChannelModel
@@ -5,7 +7,7 @@ from src.coding import CRCCalculator
 from src.frame import DataFragmenter, Frame, FrameType
 from src.receiver import Receiver
 
-filename = "test_2.txt"
+filename = "test_10KB.txt"
 
 # 1. Automatyczne wygenerowanie pliku 10 KB
 if not os.path.exists(filename):

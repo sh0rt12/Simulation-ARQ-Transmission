@@ -1,3 +1,5 @@
+#src/frame.py
+
 import struct # moduł do pakowania danych binarnych
 from typing import List # moduł do typowania odpowiedzi
 from src.coding import CRCCalculator
@@ -19,7 +21,7 @@ class FrameType:
 # Ramka transmisyjna zawiera: nagłówek (7 B): Flage, Adres docelowy, Adres źródłowy, Typ, Numer paczki, Długość; Dane ; Sumę kontrolną
 class Frame:
 
-    # Format nagłówka: Flag (1B), Dst (1B), Src (1B), Type (1B), SeqNum (2B), Length (1B) = 6 B
+    # Format nagłówka: Flag (1B), Dst (1B), Src (1B), Type (1B), SeqNum (2B), Length (1B) = 7 B
     START_FLAG = 0x7E
     HEADER_FORMAT = "!BBBBHB"
     HEADER_SIZE = 7
