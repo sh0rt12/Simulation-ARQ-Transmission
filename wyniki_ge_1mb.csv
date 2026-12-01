@@ -1,0 +1,9 @@
+Scenariusz;p_G;p_B;P_GB;P_BG;Protokol;Unikalne ramki;Wyslane ramki (razem);Retransmisje;Liczba rund;Bledy wykryte przez odbiornik (NACK);Uszkodzone odpowiedzi zwrotne;Poprawne ACK u nadajnika;Efektywnosc (%);Zmierzony udzial stanu B (%);Zmierzony BER;Plik zgodny 100%;Rozniace sie bajty
+G-E 1 (krotkie wiazki);0,00001;0,003;0,00100;0,009;Stop-and-Wait;4113;7147;3034;7147;2953;162;4113;57,55;9,99;0,000313;TAK;0
+G-E 1 (krotkie wiazki);0,00001;0,003;0,00100;0,009;Go-Back-N (W=4);4113;12866;8753;3217;8753;281;4054;31,97;9,97;0,000309;TAK;0
+G-E 2 (srednie wiazki);0,00001;0,003;0,00010;0,0009;Stop-and-Wait;4113;5241;1128;5241;1104;95;4113;78,48;9,72;0,000308;TAK;0
+G-E 2 (srednie wiazki);0,00001;0,003;0,00010;0,0009;Go-Back-N (W=4);4113;6722;2609;1681;2609;143;4081;61,19;9,7;0,000304;TAK;0
+G-E 3 (dlugie wiazki);0,00001;0,003;0,00002;0,00018;Stop-and-Wait;4113;4792;679;4792;668;107;4113;85,83;9,92;0,000299;TAK;0
+G-E 3 (dlugie wiazki);0,00001;0,003;0,00002;0,00018;Go-Back-N (W=4);4113;5165;1052;1292;1052;103;4105;79,63;8,96;0,000278;TAK;0
+G-E 4 (silna burza);0,00001;0,05;0,00001;0,002;Stop-and-Wait;4113;4333;220;4333;215;29;4113;94,92;0,64;0,000332;TAK;0
+G-E 4 (silna burza);0,00001;0,05;0,00001;0,002;Go-Back-N (W=4);4113;4651;538;1163;538;32;4104;88,43;0,53;0,000277;TAK;0
